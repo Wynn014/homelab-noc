@@ -2,6 +2,9 @@
 
 Dual-mode dark terminal Network Operations Center (NOC) dashboard for Whinzen Ayhon's self-hosted home lab (OpenWrt, TrueNAS SCALE, Tailscale mesh VPN, Docker services, and AI Fleet).
 
+- **Live demo:** [wynn014.github.io/homelab-noc](https://wynn014.github.io/homelab-noc/)
+- **Portfolio:** [wynn014.github.io/2026-portfolio](https://wynn014.github.io/2026-portfolio/)
+
 ## Dual-Mode Architecture
 
 - **Public Demo Mode (GitHub Pages):** Loads `config/demo.config.json` with sanitized RFC test addresses (`192.0.2.x` / `100.64.0.x`) and simulated latency/status telemetry so zero real private IPs ever touch GitHub. The UI badge reads **DEMO**.
