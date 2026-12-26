@@ -1,21 +1,46 @@
 # homelab-noc
 
-Dual-mode dark terminal Network Operations Center (NOC) dashboard for my self-hosted home lab (OpenWrt, TrueNAS SCALE, Tailscale mesh VPN, Docker services, and AI Fleet).
+Dual-mode dark terminal Network Operations Center (NOC) dashboard for Whinzen Ayhon's self-hosted home lab (OpenWrt, TrueNAS SCALE, Tailscale mesh VPN, Docker services, and AI Fleet).
 
 ## Dual-Mode Architecture
 
-- **Public Demo Mode (GitHub Pages):** Loads `config/demo.config.json` with sanitized RFC test addresses (`192.0.2.x` / `100.64.0.x`) and simulated latency/status telemetry so zero real private IPs ever touch GitHub.
-- **Live Private Mode (TrueNAS Docker):** Runs the same build in a lightweight container on TrueNAS, mounting a gitignored `private.config.json` with real LAN and Tailscale URLs plus live service health checks.
+- **Public Demo Mode (GitHub Pages):** Loads `config/demo.config.json` with sanitized RFC test addresses (`192.0.2.x` / `100.64.0.x`) and simulated latency/status telemetry so zero real private IPs ever touch GitHub. The UI badge reads **DEMO**.
+- **Live Private Mode (TrueNAS Docker):** Runs the same build in a lightweight container on TrueNAS. The app first tries `config/private.config.json`, then the Compose-mounted `config/runtime.config.json`, and falls back to the demo file when neither private file is present. The UI badge reads **LIVE**.
 
-## Planned v1 Features
+The production build uses relative asset paths (`base: './'`), so one `dist/` works at GitHub Pages `/homelab-noc/` and at `/` inside the Nginx container.
 
-- **Top Telemetry Bar:** Mode badge (`PUBLIC DEMO` or `LIVE`), **LAN / Tailscale** link switcher, system uptime summary, and `/` keyboard quick-jump search.
-- **Interactive Topology Map:** Clickable dark-grid diagram linking **OpenWrt Router -> TrueNAS SCALE -> Tailscale Mesh -> Arch Laptop & Phone** and branching into all Docker services.
-- **Service Launchpad Grid:** Monospace NOC cards with status dots, port badges, and one-click open buttons for TrueNAS UI, Jellyfin, Immich, FileBrowser, n8n, Uptime Kuma, Portainer, AdGuard Home, and AI Fleet.
-- **Node & Port Reference Drawer:** Hardware specs, mesh node overview, and port map.
+## v1 Features
+
+- **Top Telemetry Bar:** Mode badge (`LIVE` or `DEMO`), **LAN / Tailscale** link switcher with auto-detect, system uptime summary, live PHT clock, and `/` keyboard quick-jump search.
+- **Interactive Hop-by-Hop Route Trace:** Clickable topology for Client → Router/Tailscale → TrueNAS → Service, with a node inspector.
+- **Service Launchpad Grid:** Nine NOC cards with status dots, port badges, Open buttons, and copy-command chips for SSH, ping, curl, SMB, and Tailscale.
+- **Live Terminal Event Ticker:** Streaming console feed with pause and clear.
+- **Port Registry & Mini CIDR Calculator:** Searchable reserved-port map plus an IPv4 subnet calculator (`P`).
+- **Operator Links:** 2026 Portfolio, GitHub, Dotfiles, Kumpleto PH, LinkedIn, Instagram, and Facebook.
+
+## Local Development
+
+```bash
+npm ci
+npm run dev
+```
+
+```bash
+npm run build
+npm run preview
+```
 
 ## Quick Private Setup (TrueNAS)
 
 1. Copy `config/private.config.example.json` to `config/private.config.json` on your TrueNAS host.
 2. Fill in your real LAN and Tailscale IPs (the file is gitignored).
-3. Start the container with `docker-compose.yml`.
+3. Start the container with `docker-compose.yml`. Compose mounts the private file at `config/runtime.config.json` inside Nginx.
+
+## Keyboard Shortcuts
+
+- `/` focus search, `Enter` opens the top match
+- `L` / `T` switch LAN and Tailscale
+- `1`–`9` open services 1 through 9
+- `P` port registry and CIDR calculator
+- `?` shortcuts help
+- `Esc` clear search or close the active panel

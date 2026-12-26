@@ -44,8 +44,6 @@ jobs:
 
       - name: Build static demo
         if: steps.check.outputs.ready == 'true'
-        env:
-          VITE_BASE_PATH: /homelab-noc/
         run: npm run build
 
       - name: Setup Pages
