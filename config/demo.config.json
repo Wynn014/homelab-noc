@@ -129,7 +129,7 @@
       "port": null,
       "protocol": null,
       "probe": false,
-      "description": "24/7 multi-bot assistant stack connected to Discord and Telegram."
+      "description": "24/7 multi-bot assistant stack connected to Discord and n8n."
     }
   ],
   "reservedPorts": [
