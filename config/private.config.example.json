@@ -13,5 +13,5 @@
       "host": "100.64.0.10"
     }
   },
-  "notes": "Copy this file to config/private.config.json (gitignored). Replace the RFC test hosts with your real LAN and Tailscale addresses. Docker Compose mounts that private file as config/runtime.config.json inside the container."
+  "notes": "Copy this file to config/private.config.json (gitignored). Replace the RFC test hosts with your real LAN and Tailscale addresses. Docker Compose mounts that private file as config/runtime.config.json inside the container. Optional per-service fields: probe (false skips the check) and probePath (for example /healthz)."
 }

@@ -77,6 +77,7 @@
       "category": "Media",
       "port": 2283,
       "protocol": "http",
+      "probePath": "/api/server/ping",
       "description": "Private photo and video backup library synced from mobile."
     },
     {
@@ -93,6 +94,7 @@
       "category": "Automation",
       "port": 5678,
       "protocol": "http",
+      "probePath": "/healthz",
       "description": "Workflow automation for daily reminders, language drills, and monitoring."
     },
     {
@@ -109,6 +111,7 @@
       "category": "Core",
       "port": 31015,
       "protocol": "https",
+      "probePath": "/",
       "description": "Container inspection, logs, and stack management."
     },
     {
@@ -125,6 +128,7 @@
       "category": "Automation",
       "port": null,
       "protocol": null,
+      "probe": false,
       "description": "24/7 multi-bot assistant stack connected to Discord and Telegram."
     }
   ],

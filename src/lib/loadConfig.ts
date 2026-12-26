@@ -2,8 +2,8 @@ import { DEFAULT_OPERATOR_LINKS, DEFAULT_RESERVED_PORTS, FALLBACK_CONFIG, OPERAT
 import type { LoadedConfig, NocConfig, NocNode, NocService, RuntimeMode } from '../types'
 
 const CONFIG_CANDIDATES = [
-  'private.config.json',
   'runtime.config.json',
+  'private.config.json',
   'demo.config.json',
 ] as const
 
@@ -78,18 +78,25 @@ function normalizeConfig(raw: unknown, fallback: NocConfig, runtime: RuntimeMode
   }
 }
 
+function isPublicDemoHost(): boolean {
+  const host = window.location.hostname
+  return host.endsWith('github.io') || host.endsWith('github.dev')
+}
+
 export async function loadRuntimeConfig(): Promise<LoadedConfig> {
   const demoRaw = await fetchJson('demo.config.json')
   const demoConfig = normalizeConfig(demoRaw ?? FALLBACK_CONFIG, FALLBACK_CONFIG, 'demo')
 
-  for (const fileName of CONFIG_CANDIDATES) {
-    if (fileName === 'demo.config.json') break
-    const raw = await fetchJson(fileName)
-    if (!raw) continue
-    return {
-      config: normalizeConfig(raw, demoConfig, 'live'),
-      runtime: 'live',
-      source: fileName,
+  if (!isPublicDemoHost()) {
+    for (const fileName of CONFIG_CANDIDATES) {
+      if (fileName === 'demo.config.json') break
+      const raw = await fetchJson(fileName)
+      if (!raw) continue
+      return {
+        config: normalizeConfig(raw, demoConfig, 'live'),
+        runtime: 'live',
+        source: fileName,
+      }
     }
   }
 

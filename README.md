@@ -5,7 +5,7 @@ Dual-mode dark terminal Network Operations Center (NOC) dashboard for Whinzen Ay
 ## Dual-Mode Architecture
 
 - **Public Demo Mode (GitHub Pages):** Loads `config/demo.config.json` with sanitized RFC test addresses (`192.0.2.x` / `100.64.0.x`) and simulated latency/status telemetry so zero real private IPs ever touch GitHub. The UI badge reads **DEMO**.
-- **Live Private Mode (TrueNAS Docker):** Runs the same build in a lightweight container on TrueNAS. The app first tries `config/private.config.json`, then the Compose-mounted `config/runtime.config.json`, and falls back to the demo file when neither private file is present. The UI badge reads **LIVE**.
+- **Live Private Mode (TrueNAS Docker):** Runs the same build in a lightweight container on TrueNAS. The app first tries the Compose-mounted `config/runtime.config.json`, then `config/private.config.json`, and falls back to the demo file when neither private file is present. The UI badge reads **LIVE**. Health checks go through a same-origin `/api/health` probe in the container, so self-signed HTTPS, redirects, and cross-origin local apps are not marked **DOWN** by browser CORS or certificate rules.
 
 The production build uses relative asset paths (`base: './'`), so one `dist/` works at GitHub Pages `/homelab-noc/` and at `/` inside the Nginx container.
 
@@ -35,6 +35,7 @@ npm run preview
 1. Copy `config/private.config.example.json` to `config/private.config.json` on your TrueNAS host.
 2. Fill in your real LAN and Tailscale IPs (the file is gitignored).
 3. Start the container with `docker-compose.yml`. Compose mounts the private file at `config/runtime.config.json` inside Nginx.
+4. Optional service overrides: set `"probe": false` to skip a check, or `"probePath": "/healthz"` to probe a specific path.
 
 ## Keyboard Shortcuts
 
