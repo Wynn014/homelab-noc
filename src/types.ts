@@ -31,6 +31,8 @@ export interface NocService {
   port: number | null
   protocol: 'http' | 'https' | null
   description: string
+  probe?: boolean
+  probePath?: string
 }
 
 export interface ReservedPort {

@@ -12,6 +12,7 @@ import {
   checkServiceHealth,
   demoLatency,
   detectNetworkMode,
+  serviceProbeUrl,
   serviceUrl,
 } from './lib/network'
 import type {
@@ -113,8 +114,8 @@ export default function App() {
 
     await Promise.all(
       loaded.config.services.map(async (service) => {
-        const url = serviceUrl(loaded.config, service, networkMode)
-        const result = await checkServiceHealth(url)
+        const url = serviceProbeUrl(loaded.config, service, networkMode)
+        const result = await checkServiceHealth(service, url)
         next[service.id] = { ...result, checkedAt: Date.now() }
       }),
     )
@@ -155,7 +156,10 @@ export default function App() {
       : null
 
   const upCount = loaded
-    ? loaded.config.services.filter((service) => telemetry[service.id]?.health === 'up').length
+    ? loaded.config.services.filter((service) => {
+        const health = telemetry[service.id]?.health
+        return health === 'up' || health === 'checking'
+      }).length
     : 0
 
   const openService = useCallback(
