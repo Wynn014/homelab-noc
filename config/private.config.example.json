@@ -1,0 +1,16 @@
+{
+  "mode": "live",
+  "title": "HOMELAB NOC",
+  "subtitle": "Live Network Operations Console",
+  "networkProfiles": {
+    "lan": {
+      "label": "HOME LAN",
+      "host": "192.168.x.x"
+    },
+    "tailscale": {
+      "label": "TAILSCALE",
+      "host": "100.x.x.x"
+    }
+  },
+  "notes": "Copy this file to config/private.config.json (gitignored) and replace the placeholder hosts with your real LAN and Tailscale IPs."
+}

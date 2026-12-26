@@ -1,0 +1,130 @@
+{
+  "mode": "demo",
+  "title": "HOMELAB NOC",
+  "subtitle": "Network Operations Console",
+  "networkProfiles": {
+    "lan": {
+      "label": "HOME LAN",
+      "host": "192.0.2.10"
+    },
+    "tailscale": {
+      "label": "TAILSCALE",
+      "host": "100.64.0.10"
+    }
+  },
+  "nodes": [
+    {
+      "id": "router",
+      "name": "OpenWrt Gateway",
+      "role": "Edge Router & DHCP/NAT",
+      "lanIp": "192.0.2.1",
+      "hardware": "TP-Link TL-WR941ND (OpenWrt)",
+      "linksTo": ["truenas", "arch-laptop", "phone"]
+    },
+    {
+      "id": "truenas",
+      "name": "TrueNAS SCALE",
+      "role": "Storage & Docker Host",
+      "lanIp": "192.0.2.10",
+      "tailscaleIp": "100.64.0.10",
+      "hardware": "AMD Ryzen 5 3400G · 16 GB RAM · 4.2 TB Pool",
+      "linksTo": ["tailscale-mesh"]
+    },
+    {
+      "id": "tailscale-mesh",
+      "name": "Tailscale Mesh VPN",
+      "role": "Encrypted Remote Overlay",
+      "tailscaleIp": "100.64.0.0/10",
+      "linksTo": ["arch-laptop", "phone"]
+    },
+    {
+      "id": "arch-laptop",
+      "name": "Arch Workstation",
+      "role": "Daily Driver (Hyprland + Caelestia)",
+      "lanIp": "192.0.2.20",
+      "tailscaleIp": "100.64.0.20",
+      "linksTo": []
+    },
+    {
+      "id": "phone",
+      "name": "Mobile Client",
+      "role": "Remote Media, Photos & Alerts",
+      "tailscaleIp": "100.64.0.21",
+      "linksTo": []
+    }
+  ],
+  "services": [
+    {
+      "id": "truenas-ui",
+      "name": "TrueNAS UI",
+      "category": "Core",
+      "port": 80,
+      "protocol": "http",
+      "description": "ZFS pools, SMB shares, and TrueNAS custom apps management."
+    },
+    {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "category": "Media",
+      "port": 8096,
+      "protocol": "http",
+      "description": "Self-hosted video streaming server with VAAPI hardware transcoding."
+    },
+    {
+      "id": "immich",
+      "name": "Immich",
+      "category": "Media",
+      "port": 2283,
+      "protocol": "http",
+      "description": "Private photo and video backup library synced from mobile."
+    },
+    {
+      "id": "filebrowser",
+      "name": "FileBrowser",
+      "category": "Storage",
+      "port": 8085,
+      "protocol": "http",
+      "description": "Web file manager for private folders and mobile uploads."
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "Automation",
+      "port": 5678,
+      "protocol": "http",
+      "description": "Workflow automation for daily reminders, language drills, and monitoring."
+    },
+    {
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "category": "Monitoring",
+      "port": 3001,
+      "protocol": "http",
+      "description": "Live service uptime tracking, latency charts, and downtime alerts."
+    },
+    {
+      "id": "portainer",
+      "name": "Portainer",
+      "category": "Core",
+      "port": 31015,
+      "protocol": "https",
+      "description": "Container inspection, logs, and stack management."
+    },
+    {
+      "id": "adguard-home",
+      "name": "AdGuard Home",
+      "category": "Networking",
+      "port": 8083,
+      "protocol": "http",
+      "description": "Network-wide DNS ad blocking and query analytics."
+    },
+    {
+      "id": "ai-fleet",
+      "name": "AI Fleet",
+      "category": "Automation",
+      "port": null,
+      "protocol": null,
+      "description": "24/7 multi-bot assistant stack connected to Discord and Telegram."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+services:
+  homelab-noc:
+    image: ghcr.io/wynn014/homelab-noc:latest
+    container_name: homelab-noc
+    restart: unless-stopped
+    ports:
+      - "3010:80"
+    volumes:
+      - ./config/private.config.json:/usr/share/nginx/html/config/runtime.config.json:ro
+    environment:
+      - TZ=Asia/Manila
