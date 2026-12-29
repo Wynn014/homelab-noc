@@ -122,11 +122,13 @@ export default function App() {
     setTelemetry(next)
     if (!tickerPaused) {
       const down = loaded.config.services.filter((service) => next[service.id]?.health === 'down')
+      const up = loaded.config.services.filter((service) => next[service.id]?.health === 'up')
+      const total = loaded.config.services.length
       pushEvent(
-        down.length ? 'warn' : 'ok',
+        up.length < total ? 'warn' : 'ok',
         down.length
-          ? `HEALTH ${down.length} service(s) unreachable on ${networkMode.toUpperCase()}`
-          : `HEALTH ${loaded.config.services.length}/${loaded.config.services.length} reachable on ${networkMode.toUpperCase()}`,
+          ? `HEALTH ${down.length} service(s) down on ${networkMode.toUpperCase()}`
+          : `HEALTH ${up.length}/${total} up on ${networkMode.toUpperCase()}`,
       )
     }
   }, [loaded, networkMode, pushEvent, tickerPaused])
@@ -156,10 +158,7 @@ export default function App() {
       : null
 
   const upCount = loaded
-    ? loaded.config.services.filter((service) => {
-        const health = telemetry[service.id]?.health
-        return health === 'up' || health === 'checking'
-      }).length
+    ? loaded.config.services.filter((service) => telemetry[service.id]?.health === 'up').length
     : 0
 
   const openService = useCallback(

@@ -77,15 +77,20 @@ async function runtimeProbe(target: string, timeoutMs: number): Promise<RuntimeP
   }
 }
 
+// Any HTTP answer, even a 5xx, proves the network path works.
+function hostAnswered(result: RuntimeProbeResult | null): boolean {
+  return Boolean(result?.ok || result?.status)
+}
+
 export async function detectNetworkMode(config: NocConfig): Promise<NetworkMode> {
   const inferred = inferModeFromLocation(config)
   if (inferred) return inferred
 
   const lan = await runtimeProbe(`http://${config.networkProfiles.lan.host}/`, 2000)
-  if (lan?.ok) return 'lan'
+  if (hostAnswered(lan)) return 'lan'
 
   const tailscale = await runtimeProbe(`http://${config.networkProfiles.tailscale.host}/`, 2000)
-  if (tailscale?.ok) return 'tailscale'
+  if (hostAnswered(tailscale)) return 'tailscale'
 
   return 'lan'
 }
