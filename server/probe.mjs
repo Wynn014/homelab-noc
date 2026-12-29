@@ -80,9 +80,11 @@ function requestOnce(parsed, timeoutMs) {
       },
       (res) => {
         res.resume()
+        const status = res.statusCode ?? 0
         resolve({
-          ok: true,
-          status: res.statusCode ?? 0,
+          // Redirects and 4xx (login walls) still come from a live service; 5xx means it is broken.
+          ok: status > 0 && status < 500,
+          status,
           latencyMs: Math.max(1, Date.now() - started),
         })
       },
