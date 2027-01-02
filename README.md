@@ -3,7 +3,7 @@
 Dual-mode dark terminal Network Operations Center (NOC) dashboard for Whinzen Ayhon's self-hosted home lab (OpenWrt, TrueNAS SCALE, Tailscale mesh VPN, Docker services, and AI Fleet).
 
 - **Live demo:** [wynn014.github.io/homelab-noc](https://wynn014.github.io/homelab-noc/)
-- **Portfolio:** [wynn014.github.io/2026-portfolio](https://wynn014.github.io/2026-portfolio/)
+- **Portfolio:** [whinzenayhon.vercel.app](https://whinzenayhon.vercel.app/)
 
 ## Dual-Mode Architecture
 

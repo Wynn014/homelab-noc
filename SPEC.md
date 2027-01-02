@@ -27,7 +27,7 @@ Dual-mode dark terminal Network Operations Center (NOC) web dashboard for Whinze
    - Desktop: 3-line bottom console log with Pause and Clear controls.
    - Mobile: Collapses to a single tap-to-expand line.
 5. **Port Registry & Mini CIDR Calculator (`P` key):** Slide-over drawer (desktop) / bottom sheet (mobile) listing every reserved TrueNAS port to prevent container port collisions, plus a fast CIDR/subnet calculator.
-6. **Operator Links Bar:** Quick links to Whinzen Ayhon's **2026 Portfolio** (`https://wynn014.github.io/2026-portfolio/`), **GitHub** (`https://github.com/Wynn014`), **Dotfiles** (`https://github.com/Wynn014/dotfiles`), **Kumpleto PH** (`https://wynn014.github.io/kumpleto-ph/`), **LinkedIn**, **Instagram**, and **Facebook**.
+6. **Operator Links Bar:** Quick links to Whinzen Ayhon's **2026 Portfolio** (`https://whinzenayhon.vercel.app/`), **GitHub** (`https://github.com/Wynn014`), **Dotfiles** (`https://github.com/Wynn014/dotfiles`), **Kumpleto PH** (`https://wynn014.github.io/kumpleto-ph/`), **LinkedIn**, **Instagram**, and **Facebook**.
 
 ## Keyboard Shortcuts
 - `/` : Focus quick-jump search (`Enter` opens top match)

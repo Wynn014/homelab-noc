@@ -3,7 +3,7 @@ import type { NocConfig, OperatorLink, ReservedPort } from '../types'
 export const OPERATOR_NAME = 'Whinzen Ayhon'
 
 export const DEFAULT_OPERATOR_LINKS: OperatorLink[] = [
-  { id: 'portfolio', label: '2026 Portfolio', href: 'https://wynn014.github.io/2026-portfolio/' },
+  { id: 'portfolio', label: '2026 Portfolio', href: 'https://whinzenayhon.vercel.app/' },
   { id: 'github', label: 'GitHub', href: 'https://github.com/Wynn014' },
   { id: 'dotfiles', label: 'Dotfiles', href: 'https://github.com/Wynn014/dotfiles' },
   { id: 'kumpleto', label: 'Kumpleto PH', href: 'https://wynn014.github.io/kumpleto-ph/' },
